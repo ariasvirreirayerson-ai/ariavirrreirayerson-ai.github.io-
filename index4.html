@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoramiento - AgroRojas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #228B22;
+            --earthy-brown: #8B4513;
+            --golden-yellow: #FFD700;
+            --accent-red: #e74c3c;
+            --bg-light: #f8fdf8;
+            --text-dark: #2d2d2d;
+            --text-muted: #666;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 20px -3px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(to bottom, #1a202c 0%, #111827 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--golden-yellow);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.6rem;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            color: white;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            color: var(--golden-yellow);
+            transform: scale(1.1);
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #111827;
+            flex-direction: column;
+            padding: 1rem 0;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .nav-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--golden-yellow);
+            padding-left: 2rem;
+        }
+
+        @media (min-width: 769px) {
+            .nav-menu {
+                position: static;
+                display: flex;
+                flex-direction: row;
+                background: transparent;
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                padding: 0;
+                gap: 2rem;
+                margin-left: 3rem;
+                flex: 1;
+                justify-content: center;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0;
+                position: relative;
+                font-size: 1rem;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: var(--golden-yellow);
+                transition: var(--transition);
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .nav-link:hover {
+                background: none;
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+                margin-left: auto;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .header-container {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 1.4rem; }
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            padding: 1.75rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        section h2 {
+            color: var(--primary-green);
+            font-size: 2.1rem;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-green), var(--golden-yellow));
+            border-radius: 2px;
+        }
+
+        section h3 {
+            color: var(--earthy-brown);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1.5rem 0 1rem;
+        }
+
+        section p, section ul, section li {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        section ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0;
+        }
+
+        section ul li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        section ul li::before {
+            content: 'Checkmark';
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        section a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        section a:hover {
+            color: var(--accent-red);
+        }
+
+        /* CONSEJO DESTACADO */
+        .consejo {
+            background: linear-gradient(135deg, #e6f7e6 0%, #f0fdf4 100%);
+            padding: 1.25rem;
+            border-left: 5px solid var(--primary-green);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            font-style: italic;
+        }
+
+        .consejo strong {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        /* IMAGEN GRID */
+        .imagen-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .imagen-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .imagen-grid img:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* VIDEO CONTAINER */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--primary-green);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background: linear-gradient(135deg, #e6f7e6 0%, #f0fdf4 100%);
+            padding: 4rem 1.5rem;
+            margin: 3rem auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #contacto h2 {
+            color: var(--primary-green);
+            font-size: 2.6rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .whatsapp-icon { background: var(--primary-green); color: white; }
+        .facebook-icon { background: #1877F2; color: white; }
+        .tiktok-icon { background: #000000; color: white; }
+
+        .social-icon:hover {
+            transform: translateY(-6px) scale(1.1);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(to top, #111827 0%, #1a202c 100%);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 1.5rem;
+                padding: 1.25rem;
+                border-radius: 12px;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            #contacto h2 {
+                font-size: 2.2rem;
+            }
+
+            .social-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.3rem;
+            }
+
+            .imagen-grid img {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            main { margin: 1rem; padding: 1rem; }
+            section { padding: 1rem; margin-bottom: 2.5rem; }
+            section h2 { font-size: 1.6rem; }
+            #contacto h2 { font-size: 1.9rem; }
+            .social-icon { width: 44px; height: 44px; font-size: 1.2rem; }
+            .imagen-grid img { height: 140px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <h1 class="logo">
+                <i class="fas fa-tractor"></i> AgroRojas
+            </h1>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="catalogo.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Galería</a></li>
+                    <li><a href="index4.html" class="nav-link"><i class="fas fa-seedling"></i> Accesoramiento</a></li>
+                    <li><a href="index3.html" class="nav-link"><i class="fas fa-leaf"></i> Acerca de Nosotros</a></li>
+                    <li><a href="contactanos.html" class="nav-link"><i class="fas fa-phone"></i> Contáctanos</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <section id="introduccion">
+            <h2>Asesoramiento Agrícola en AgroRojas</h2>
+            <p>En AgroRojas, no solo vendemos agroquímicos; ofrecemos <strong>asesoramiento experto</strong> para ayudarte a optimizar tus cultivos. Nuestro equipo de agrónomos te guía en el manejo integrado de plagas (MIP), soluciones a enfermedades comunes y técnicas de cultivo sostenibles. Explora esta sección para aprender con imágenes y videos educativos.</p>
+        </section>
+
+        <section id="mip">
+            <h2>Manejo Integrado de Plagas (MIP)</h2>
+            <p>El MIP es un enfoque ecológico que combina métodos biológicos, culturales y químicos para controlar plagas de manera eficiente y sostenible, minimizando el impacto ambiental. En AgroRojas, recomendamos integrar productos de nuestra línea ecológica con prácticas preventivas.</p>
+            <div class="consejo">
+                <strong>Consejo clave:</strong> Monitorea tus cultivos semanalmente para detectar plagas tempranas y aplica tratamientos solo cuando sea necesario.
+            </div>
+            <div class="imagen-grid">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Agricultor monitoreando plagas">
+                <img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=600&h=400&fit=crop" alt="Control biológico con mariquitas">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Aplicación de fumigante">
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video sobre MIP" allowfullscreen></iframe>
+            </div>
+            <p><em>Video: Introducción al Manejo Integrado de Plagas (reemplaza con video real).</em></p>
+        </section>
+
+        <section id="soluciones">
+            <h2>Soluciones a Problemas y Enfermedades</h2>
+            <p>Los cultivos enfrentan desafíos como hongos, bacterias e insectos. Aquí te presentamos soluciones prácticas basadas en nuestros productos y mejores prácticas.</p>
+            <ul>
+                <li><strong>Mildiu en Tomates</strong> — Manchas amarillas. Solución: Fungicidas a base de cobre + rotación de cultivos.</li>
+                <li><strong>Áfidos en Frijoles</strong> — Hojas rizadas. Solución: Insecticidas ecológicos o depredadores naturales.</li>
+                <li><strong>Deficiencia de Nutrientes en Maíz</strong> — Hojas amarillas. Solución: Fertilizantes NPK balanceados.</li>
+            </ul>
+            <div class="imagen-grid">
+                <img src="https://images.unsplash.com/photo-1592841200221-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Mildiu en tomates">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Áfidos en frijoles">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Deficiencia de nutrientes">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Aplicación de fungicida">
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Soluciones a enfermedades" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="guias-cultivo">
+            <h2>Guías de Cultivo Paso a Paso</h2>
+            <p>Aprende a cultivar maíz, tomate y chile con estas guías visuales.</p>
+
+            <h3>Cultivo de Maíz</h3>
+            <p>Paso 1: Preparación del suelo. Paso 2: Siembra en surcos. Paso 3: Riego y fertilización. Paso 4: Cosecha.</p>
+            <div class="imagen-grid">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Preparación de suelo">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Siembra de maíz">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Riego de maíz">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Cosecha de maíz">
+            </div>
+
+            <h3>Cultivo de Tomate</h3>
+            <p>Paso 1: Germinación. Paso 2: Trasplante. Paso 3: Tutoreo. Paso 4: Cosecha.</p>
+            <div class="imagen-grid">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Germinación de tomate">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Trasplante">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Tutoreo">
+                <img src="https://images.unsplash.com/photo-1597362920870-8e3e18b3f02f?w=600&h=400&fit=crop" alt="Cosecha de tomates">
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Guía de cultivo de maíz" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="contacto-asesoria">
+            <h2>¿Necesitas Asesoramiento Personalizado?</h2>
+            <p>Contáctanos para una <strong>consulta gratuita</strong> con nuestros expertos. Visita nuestra sección de <a href="contactanos.html">Contacto</a> o llámanos al <strong>71797136</strong>.</p>
+        </section>
+    </main>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container mx-auto max-w-4xl">
+            <h2><i class="fas fa-phone"></i> ¡Hablemos!</h2>
+            <p>¿Tienes dudas sobre plagas, fertilizantes o técnicas de cultivo? Estamos aquí para ayudarte.</p>
+            <div class="social-icons">
+                <a href="https://wa.me/59171797136" class="social-icon whatsapp-icon" target="_blank" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/agrorojas" class="social-icon facebook-icon" target="_blank" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.tiktok.com/@agrorojas" class="social-icon tiktok-icon" target="_blank" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <strong>AgroRojas</strong>. Todos los derechos reservados.</p>
+        <p>Desarrollado para el fortalecimiento de la agricultura en Shinahota-San Luis.</p>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                const isActive = navMenu.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isActive);
+                menuToggle.innerHTML = isActive ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+        }
+
+        // Cerrar menú al hacer clic en enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('active');
+                    if (menuToggle) {
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

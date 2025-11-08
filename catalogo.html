@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de productos AgroRojas: Herbicidas, fungicidas, insecticidas y fertilizantes para cultivos de plátano, coca, maíz, yuca y naranja.">
+    <title>AgroRojas - Catálogo de Productos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #228B22;
+            --earthy-brown: #8B4513;
+            --golden-yellow: #FFD700;
+            --accent-red: #e74c3c;
+            --bg-light: #f8fdf8;
+            --text-dark: #2d2d2d;
+            --text-muted: #666;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 20px -3px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(to bottom, #1a202c 0%, #111827 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--golden-yellow);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.6rem;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            color: white;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            color: var(--golden-yellow);
+            transform: scale(1.1);
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #111827;
+            flex-direction: column;
+            padding: 1rem 0;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .nav-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--golden-yellow);
+            padding-left: 2rem;
+        }
+
+        @media (min-width: 769px) {
+            .nav-menu {
+                position: static;
+                display: flex;
+                flex-direction: row;
+                background: transparent;
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                padding: 0;
+                gap: 2rem;
+                margin-left: 3rem;
+                flex: 1;
+                justify-content: center;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0;
+                position: relative;
+                font-size: 1rem;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: var(--golden-yellow);
+                transition: var(--transition);
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .nav-link:hover {
+                background: none;
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; margin-left: auto; }
+            .nav-menu { display: none; }
+            .nav-menu.active { display: flex; }
+            .header-container { padding: 1rem; }
+            .logo { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 1.4rem; }
+        }
+
+        /* SECCIONES */
+        section {
+            max-width: 1200px;
+            margin: 0 auto 3.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        section h2 {
+            color: var(--primary-green);
+            font-size: 2.1rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-green), var(--golden-yellow));
+            border-radius: 2px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* PRODUCT CARD */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CONTENEDOR DE IMAGEN - PROPORCIÓN 899×1295 */
+        .product-card .img-container {
+            width: 100%;
+            padding-bottom: 144%; /* 1295 ÷ 899 ≈ 1.441 → 144% */
+            position: relative;
+            background: #f9f9f9;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+        }
+
+        .product-card img {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            padding: 1rem 1.25rem 0.5rem;
+        }
+
+        .product-card p {
+            color: var(--text-muted);
+            padding: 0 1.25rem;
+            flex-grow: 1;
+        }
+
+        .product-card .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            padding: 0 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card a {
+            margin: 0 1.25rem 1.25rem;
+            background: var(--primary-green);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .product-card a:hover {
+            background: #1a6d1a;
+            transform: translateY(-2px);
+        }
+
+        /* SEARCH */
+        .search-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 3rem;
+            border: 2px solid var(--primary-green);
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--golden-yellow);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-green);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            cursor: pointer;
+            display: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background: linear-gradient(135deg, #e6f7e6 0%, #f0fdf4 100%);
+            padding: 4rem 1.5rem;
+            margin: 3rem auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #contacto h2 {
+            color: var(--primary-green);
+            font-size: 2.6rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .whatsapp-icon { background: var(--primary-green); color: white; }
+        .facebook-icon { background: #1877F2; color: white; }
+        .tiktok-icon { background: #000000; color: white; }
+
+        .social-icon:hover {
+            transform: translateY(-6px) scale(1.1);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(to top, #111827 0%, #1a202c 100%);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            background: #1ebe57;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            section h2 { font-size: 1.8rem; }
+            #contacto h2 { font-size: 2.2rem; }
+            .social-icon { width: 48px; height: 48px; font-size: 1.3rem; }
+        }
+
+        @media (max-width: 480px) {
+            section h2 { font-size: 1.6rem; }
+            #contacto h2 { font-size: 1.9rem; }
+            .social-icon { width: 44px; height: 44px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <h1 class="logo">
+                <i class="fas fa-tractor"></i> AgroRojas
+            </h1>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="catalogo.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Galería</a></li>
+                    <li><a href="index4.html" class="nav-link"><i class="fas fa-seedling"></i> Accesoramiento</a></li>
+                    <li><a href="index3.html" class="nav-link"><i class="fas fa-leaf"></i> Acerca de Nosotros</a></li>
+                    <li><a href="contactanos.html" class="nav-link"><i class="fas fa-phone"></i> Contáctanos</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos (ej. herbicida, fertilizante)">
+        <i class="fas fa-times clear-search" id="clearSearch"></i>
+    </div>
+    <div id="noResults" class="no-results">No se encontraron productos que coincidan con la búsqueda.</div>
+
+    <!-- HERBICIDAS -->
+    <section data-category="Herbicidas">
+        <h2><i class="fas fa-spray-can"></i> Herbicidas</h2>
+        <div class="grid">
+            <div class="product-card" data-name="Quemador Herbicida Selectivo Hoja Ancha">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Quemador_original.png" alt="Herbicida Selectivo Hoja Ancha">
+                </div>
+                <h3>Quemador Herbicida Selectivo Hoja Ancha</h3>
+                <p>Controla malezas efectivamente.</p>
+                <p class="price">Bs 70.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20Quemador%20Herbicida%20-%20Bs%2070.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="2 4 D PLUS Herbicida Pre-Emergente">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/2D PLUS.png" alt="Herbicida Pre-Emergente">
+                </div>
+                <h3>2 4 D PLUS Herbicida Pre-Emergente</h3>
+                <p>Prevención antes de la siembra.</p>
+                <p class="price">Bs 70.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%202%204%20D%20PLUS%20-%20Bs%2070.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNGICIDAS -->
+    <section data-category="Fungicidas">
+        <h2><i class="fas fa-biohazard"></i> Fungicidas</h2>
+        <div class="grid">
+            <div class="product-card" data-name="DELTA TC Fungicida Sistémico Tebuconazole">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Delta TC.png" alt="Fungicida Tebuconazole">
+                </div>
+                <h3>DELTA TC Fungicida Sistémico Tebuconazole</h3>
+                <p>Protección contra hongos comunes.</p>
+                <p class="price">Bs 210.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20DELTA%20TC%20-%20Bs%20210.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="Tilt Fungicida Agrícola">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Tilt.png" alt="Fungicida Tilt">
+                </div>
+                <h3>Tilt Fungicida Agrícola</h3>
+                <p>Control inmediato de hongos.</p>
+                <p class="price">Bs 340.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20Tilt%20-%20Bs%20340.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSECTICIDAS -->
+    <section data-category="Insecticidas">
+        <h2><i class="fas fa-bug"></i> Insecticidas</h2>
+        <div class="grid">
+            <div class="product-card" data-name="Talante Gold 150 SC Insecticida Orgánico Neem">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Talante.png" alt="Insecticida Neem">
+                </div>
+                <h3>Talante Gold 150 SC Insecticida Orgánico Neem</h3>
+                <p>Natural y ecológico contra plagas.</p>
+                <p class="price">Bs 32.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20Talante%20Gold%20-%20Bs%2032.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="JOKER Insecticida Sistémico Imidacloprid">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Joker.png" alt="Insecticida Imidacloprid">
+                </div>
+                <h3>JOKER Insecticida Sistémico Imidacloprid</h3>
+                <p>Efectivo contra áfidos y trips.</p>
+                <p class="price">Bs 190.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20JOKER%20-%20Bs%20190.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FERTILIZANTES -->
+    <section data-category="Fertilizantes y Abonos">
+        <h2><i class="fas fa-seedling"></i> Fertilizantes y Abonos</h2>
+        <div class="grid">
+            <div class="product-card" data-name="Fertilizante UREA NPK 20-20-20">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Urea0.jpg" alt="Fertilizante NPK">
+                </div>
+                <h3>Fertilizante UREA NPK 20-20-20</h3>
+                <p>Nutrientes balanceados para plantas.</p>
+                <p class="price">Bs 590.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20UREA%20NPK%20-%20Bs%20590.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="Abono Orgánico Compost">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/abono.jpg" alt="Abono Orgánico">
+                </div>
+                <h3>Abono Orgánico Compost</h3>
+                <p>Enriquece el suelo naturalmente.</p>
+                <p class="price">Bs 640.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20el%20Abono%20Org%C3%A1nico%20-%20Bs%20640.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="Guantes de Agricultura">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Guantes.jpg" alt="Guantes Agrícolas">
+                </div>
+                <h3>Guantes de Agricultura</h3>
+                <p>Usados para todo tipo de trabajos.</p>
+                <p class="price">Bs 10.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20los%20Guantes%20-%20Bs%2010.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+            <div class="product-card" data-name="Tijeras Podadoras">
+                <div class="img-container">
+                    <img src="Img/Otros_Img/Tierasc.jpg" alt="Tijeras Podadoras">
+                </div>
+                <h3>Tijeras Podadoras</h3>
+                <p>Estimula el crecimiento de plantas.</p>
+                <p class="price">Bs 50.00</p>
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas%2C%20quiero%20las%20Tijeras%20-%20Bs%2050.00" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Comprar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container mx-auto max-w-4xl">
+            <h2><i class="fas fa-phone"></i> ¡Contáctanos!</h2>
+            <p>¿Tienes preguntas? Estamos aquí para ayudarte con consultas, pedidos o información adicional sobre nuestros productos agrícolas.</p>
+            <div class="social-icons">
+                <a href="https://wa.me/59171797136?text=Hola%20AgroRojas" class="social-icon whatsapp-icon" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/agrorojas" class="social-icon facebook-icon" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.tiktok.com/@agrorojas" class="social-icon tiktok-icon" target="_blank" rel="noopener">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <strong>AgroRojas</strong>. Todos los derechos reservados.</p>
+        <p>Desarrollado para el fortalecimiento de la agricultura en Shinahota-San Luis.</p>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE -->
+    <a href="https://wa.me/59171797136?text=Hola%20AgroRojas" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            const menu = document.querySelector('.nav-menu');
+            const isActive = menu.classList.toggle('active');
+            document.querySelector('.menu-toggle').innerHTML = isActive ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Search
+        const search = document.getElementById('searchInput');
+        const clear = document.getElementById('clearSearch');
+        const noRes = document.getElementById('noResults');
+
+        search.addEventListener('input', () => {
+            const q = search.value.toLowerCase().trim();
+            clear.style.display = q ? 'block' : 'none';
+            let found = false;
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const match = name.includes(q);
+                card.style.display = match ? 'flex' : 'none';
+                if (match) found = true;
+            });
+
+            noRes.style.display = found ? 'none' : 'block';
+        });
+
+        clear.addEventListener('click', () => {
+            search.value = ''; clear.style.display = 'none';
+            document.querySelectorAll('.product-card').forEach(c => c.style.display = 'flex');
+            noRes.style.display = 'none';
+        });
+
+        // Animaciones
+        const observer = new IntersectionObserver(e => e.forEach(en => en.isIntersecting && en.target.classList.add('visible')), { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>
